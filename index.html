@@ -150,7 +150,7 @@
       <a href="#audiolook">AudioLook</a>
       <a href="#kdownloader">KDownloader</a>
       <a href="#vigie">Vigie</a>
-      <a href="#naslab">Naslab</a>
+      <a href="#naslab">NASLab</a>
       <a href="#report-workshop">Report Workshop</a>
       <a href="https://github.com/blckdvc">GitHub ↗</a>
     </nav>
@@ -176,7 +176,7 @@
         <a href="#audiolook" style="--a:#2b95ff"><img src="assets/audiolook-icon.png" alt="" width="62" height="62"><span>AudioLook</span><small>Loop player</small></a>
         <a href="#kdownloader" style="--a:#39c5d8"><img src="assets/kdownloader-icon.png" alt="" width="62" height="62"><span>KDownloader</span><small>Downloads</small></a>
         <a href="#vigie" style="--a:#2fd6a0"><img src="assets/vigie-icon.png" alt="" width="62" height="62"><span>Vigie</span><small>Drive health</small></a>
-        <a href="#naslab" style="--a:#17cdb9"><img src="assets/naslab-icon.png" alt="" width="62" height="62"><span>Naslab</span><small>Nessus plugins</small></a>
+        <a href="#naslab" style="--a:#17cdb9"><img src="assets/naslab-icon.png" alt="" width="62" height="62"><span>NASLab</span><small>Nessus plugins</small></a>
         <a href="#report-workshop" style="--a:#e0a534"><div class="glyph">R</div><span>Report Workshop</span><small>Reports</small></a>
       </div>
     </div>
@@ -351,24 +351,26 @@
       <div class="text">
         <div class="title">
           <img src="assets/naslab-icon.png" alt="" width="60" height="60">
-          <h2>Naslab<span class="kind">Custom Nessus plugins, without relearning NASL</span></h2>
+          <h2>NASLab<span class="kind">Custom Nessus plugins and audit files, without relearning the syntax</span></h2>
         </div>
-        <p class="hook">Describe the check, get a valid Nessus plugin.</p>
-        <p class="lead">Naslab writes the skeleton of a custom NASL plugin from five questions, tells you in plain language what is wrong with it as you type, runs it against a target and installs it into Nessus.</p>
+        <p class="hook">Answer a few questions, get a finished Nessus plugin or audit file.</p>
+        <p class="lead">NASLab generates a complete custom NASL plugin from what you tell it (a page and a text, a version, a command, a registry value…), tells you in plain language what is wrong with it as you type, runs it against a target and installs it into Nessus. It also creates and edits compliance <code>.audit</code> files.</p>
         <ul>
-          <li><b>Start from a template, not a blank file</b>: web check, TCP banner, SSH command, Windows registry or knowledge-base report, with a free script ID chosen for you</li>
+          <li><b>Generated, not just scaffolded</b>: 12 kinds of check for web servers, network services, Linux and Windows, with the report texts written for you</li>
+          <li><b>Or described freely</b>: write what you want checked and a Claude model writes the plugin, with your own API key</li>
+          <li><b>Audit files too</b>: create a compliance audit from 9 kinds of check, or import an existing one and navigate it with the outline</li>
           <li><b>Problems explained, not just flagged</b>: 23 checks that say what is wrong, why Nessus cares and what to write instead</li>
-          <li><b>Help that follows the cursor</b>: 32 functions explained with an example</li>
+          <li><b>Help that follows the cursor</b>: 60 functions, tags and fields explained with an example</li>
           <li><b>Deploy to every scanner in one click</b>: the exact commands shown first, one result line per machine</li>
         </ul>
         <div class="actions">
-          <a class="btn primary" href="https://github.com/blckdvc/Naslab/releases/latest">Download</a>
-          <a class="btn" href="https://github.com/blckdvc/Naslab">Source</a>
-          <span class="meta" data-repo="Naslab">v0.1.0 · Swift</span>
+          <a class="btn primary" href="https://github.com/blckdvc/NASLab/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/blckdvc/NASLab">Source</a>
+          <span class="meta" data-repo="NASLab">v0.1.0 · Swift</span>
         </div>
       </div>
       <div class="shot">
-        <a href="assets/naslab.png"><img src="assets/naslab.png" width="1600" height="1000" loading="lazy" alt="Naslab showing a plugin with its test result and no problems found"></a>
+        <a href="assets/naslab.png"><img src="assets/naslab.png" width="1600" height="1000" loading="lazy" alt="NASLab showing a plugin with its test result and no problems found"></a>
       </div>
     </div>
   </section>
@@ -410,7 +412,7 @@
     <div>
       <p><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>
       <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
-      <p class="small">Naslab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+      <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
     </div>
   </div>
 </footer>
