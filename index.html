@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>blckdvc — small native tools for the Mac</title>
-<meta name="description" content="Six free, open-source tools by blckdvc: a batch installer, an instant file finder, a startup items inspector, an audio loop player, a download manager and a report generator.">
+<meta name="description" content="Seven free, open-source tools by blckdvc: a batch installer, an instant file finder, a startup items inspector, an audio loop player, a download manager, a drive health monitor and a report generator.">
 <meta property="og:title" content="blckdvc — small native tools for the Mac">
 <meta property="og:description" content="Free, open-source, and built to do one thing well.">
 <meta property="og:image" content="https://blckdvc.github.io/assets/fouine.png">
@@ -61,7 +61,7 @@
   .facts li { font-size: 14px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
 
   /* Index des outils */
-  .index { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 26px 0 0; }
+  .index { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin: 26px 0 0; }
   .index a {
     display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none;
     padding: 20px 8px 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--card);
@@ -149,6 +149,7 @@
       <a href="#launchwarden">LaunchWarden</a>
       <a href="#audiolook">AudioLook</a>
       <a href="#kdownloader">KDownloader</a>
+      <a href="#vigie">Vigie</a>
       <a href="#report-workshop">Report Workshop</a>
       <a href="https://github.com/blckdvc">GitHub ↗</a>
     </nav>
@@ -159,7 +160,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>Small tools, <em>built to do one thing well.</em></h1>
-      <p>Six utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
+      <p>Seven utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
       <ul class="facts">
         <li>Free and open-source</li>
         <li>Native, no Electron</li>
@@ -173,6 +174,7 @@
         <a href="#launchwarden" style="--a:#3ecf6e"><img src="assets/launchwarden-icon.png" alt="" width="62" height="62"><span>LaunchWarden</span><small>Startup items</small></a>
         <a href="#audiolook" style="--a:#2b95ff"><img src="assets/audiolook-icon.png" alt="" width="62" height="62"><span>AudioLook</span><small>Loop player</small></a>
         <a href="#kdownloader" style="--a:#39c5d8"><img src="assets/kdownloader-icon.png" alt="" width="62" height="62"><span>KDownloader</span><small>Downloads</small></a>
+        <a href="#vigie" style="--a:#2fd6a0"><img src="assets/vigie-icon.png" alt="" width="62" height="62"><span>Vigie</span><small>Drive health</small></a>
         <a href="#report-workshop" style="--a:#e0a534"><div class="glyph">R</div><span>Report Workshop</span><small>Reports</small></a>
       </div>
     </div>
@@ -315,7 +317,34 @@
     </div>
   </section>
 
-  <section class="tool flip" id="report-workshop" style="--a:#e0a534">
+  <section class="tool flip" id="vigie" style="--a:#2fd6a0">
+    <div class="wrap">
+      <div class="text">
+        <div class="title">
+          <img src="assets/vigie-icon.png" alt="" width="60" height="60">
+          <h2>Vigie<span class="kind">Drive health monitor for Apple Silicon</span></h2>
+        </div>
+        <p class="hook">Know a drive is dying before it takes your data with it.</p>
+        <p class="lead">Vigie reads the SMART health data of every drive on your Mac and tells you, in one glance, which ones are fine and which ones need attention.</p>
+        <ul>
+          <li><b>One glance is enough</b>: a verdict and a health percentage per drive, in the window and in the menu bar</li>
+          <li><b>Nothing else to install</b>: no kernel extension, no helper tool, no administrator password</li>
+          <li><b>It tells you what changed</b>: a log of every counter that got worse, even while the app was closed</li>
+          <li><b>2.8 MB</b>, 12 drives read in 0.1 second, idle in between</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/blckdvc/Vigie/releases/latest">Download</a>
+          <a class="btn" href="https://github.com/blckdvc/Vigie">Source</a>
+          <span class="meta" data-repo="Vigie">v0.1.0 · Swift</span>
+        </div>
+      </div>
+      <div class="shot">
+        <a href="assets/vigie.png"><img src="assets/vigie.png" width="1600" height="997" loading="lazy" alt="Vigie showing a hard drive that needs attention, with its indicators and SMART attributes"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool" id="report-workshop" style="--a:#e0a534">
     <div class="wrap">
       <div class="text">
         <div class="title">
