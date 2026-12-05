@@ -108,22 +108,42 @@ def ver(a):
     repo = f' data-repo="{a["repo"]}"' if a.get("repo") else ""
     return f'<span class="ver"{repo}>{a["version"]}</span>'
 
+# Mosaïque de l'accueil : grille de 6 colonnes. Chaque groupe porte un titre ;
+# les tailles sont choisies pour que chaque rangée soit pleine.
+SPANS = {1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [3, 3, 2, 2, 2], 6: [2] * 6}
+
 def home():
-    def card(a):
+    def tile(a, span):
         flat = ' class="flat"' if a.get("flat") else ""
-        return f'''          <a class="card" href="{a['id']}/" style="--a:{a['accent']}">
-            <div class="pic"><img{flat} src="{a['screenshot']}" alt="" width="1600" loading="lazy"></div>
+        return f'''          <a class="tile s{span}" href="{a['id']}/" style="--a:{a['accent']}">
             <div class="t">{icon(a, '', 44)}<div><h3>{a['name']}</h3><span class="s">{a['short']}</span></div></div>
             <p>{a['hook']}</p>
+            <img class="pic{' flat' if a.get('flat') else ''}" src="{a['screenshot']}" alt="" width="1600" loading="lazy">
           </a>'''
-    groups = "\n".join(
-        f'''      <section class="group">
-        <h2>{g}</h2>
-        <div class="cards">
-{chr(10).join(card(a) for a in APPS if a["group"] == g)}
-        </div>
-      </section>'''
-        for g in dict.fromkeys(a["group"] for a in APPS))
+    names = list(dict.fromkeys(a["group"] for a in APPS))
+    blocks = []
+    # Les petits groupes (une ou deux apps) partagent une rangée.
+    i = 0
+    while i < len(names):
+        g = names[i]; members = [a for a in APPS if a["group"] == g]
+        nxt = [a for a in APPS if i + 1 < len(names) and a["group"] == names[i + 1]]
+        if len(members) + len(nxt) == 3 and nxt:
+            row = [(g, members), (names[i + 1], nxt)]; i += 2
+        else:
+            row = [(g, members)]; i += 1
+        total = sum(len(m) for _, m in row)
+        spans = iter(SPANS.get(total, [2] * total))
+        parts = []
+        for name, ms in row:
+            ss = [next(spans) for _ in ms]
+            parts.append(f'''        <section class="group" style="grid-column: span {sum(ss) if len(row) > 1 else 6}">
+          <h2>{name}</h2>
+          <div class="mosaic" style="grid-template-columns: repeat({sum(ss) if len(row) > 1 else 6}, 1fr)">
+{chr(10).join(tile(a, sp) for a, sp in zip(ms, ss))}
+          </div>
+        </section>''')
+        blocks.append('      <div class="row">\n' + "\n".join(parts) + '\n      </div>')
+    groups = "\n".join(blocks)
     n = len(APPS)
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
     desc = f"{words} free, open-source tools by blckdvc, each built to do one thing well."

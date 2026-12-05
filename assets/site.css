@@ -42,20 +42,23 @@ main { padding: 14px 14px 14px 0; min-width: 0; }
 .intro p { color: var(--ink-2); font-size: 18.5px; margin: 14px 0 0; max-width: 60ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .chips li { font-size: 13.5px; padding: 5px 12px; border-radius: 99px; background: var(--soft); color: var(--ink-2); }
-.group { margin-top: 40px; }
-.group h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; margin: 0 0 14px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); transition: transform .2s ease, box-shadow .2s ease; }
-.card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -26px var(--shadow); }
-.card .pic { height: 190px; overflow: hidden; padding: 22px 22px 0; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 24%, #fff), color-mix(in srgb, var(--a) 7%, #fff)); }
-.card .pic img { filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .18)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.card .pic img.flat { border-radius: 10px; }
-.card:hover .pic img { transform: translateY(-4px); }
-.card .t { display: flex; gap: 12px; align-items: center; padding: 18px 20px 0; }
-.card .t img, .card .t .glyph { width: 44px; height: 44px; flex: none; }
-.card h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
-.card .t .s { display: block; color: var(--ink-3); font-size: 13.5px; line-height: 1.35; }
-.card p { margin: 10px 20px 20px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 16px; margin-top: 34px; }
+.group h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; margin: 0 0 12px; }
+.mosaic { display: grid; gap: 16px; }
+.mosaic + .mosaic { margin-top: 16px; }
+.tile { position: relative; overflow: hidden; display: block; min-height: 230px; padding: 20px 20px 0; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(150deg, #fff 45%, color-mix(in srgb, var(--a) 14%, #fff)); transition: transform .2s ease, box-shadow .2s ease; }
+.tile:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -24px var(--shadow); }
+.tile.s2 { grid-column: span 2; } .tile.s3 { grid-column: span 3; } .tile.s6 { grid-column: span 6; }
+.tile .t { position: relative; z-index: 1; display: flex; gap: 12px; align-items: center; }
+.tile .t img, .tile .t .glyph { width: 44px; height: 44px; flex: none; }
+.tile h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.tile .t .s { display: block; color: var(--ink-3); font-size: 13.5px; line-height: 1.35; }
+.tile p { position: relative; z-index: 1; margin: 10px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.45; max-width: 26ch; }
+.tile .pic { position: absolute; right: -6%; top: 118px; width: 56%; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .16)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.tile.s2 .pic { width: 72%; right: -14%; top: 158px; }
+.tile.s2 p { max-width: 20ch; }
+.tile .pic.flat { border-radius: 10px; }
+.tile:hover .pic { transform: translate(-6px, -6px); }
 
 /* Page d'une app */
 .apphead { display: flex; gap: 24px; align-items: center; }
@@ -95,10 +98,17 @@ footer .small { font-size: 12.5px; color: var(--ink-3); }
 
 @media (max-width: 1100px) {
   .cols { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; gap: 0; }
+  .row > .group { grid-column: auto !important; }
+  .row > .group + .group { margin-top: 34px; }
   .panel { padding: 40px 36px 32px; }
 }
 /* Mobile : la barre latérale devient une bande d'icônes en haut */
 @media (max-width: 760px) {
+  .mosaic { grid-template-columns: 1fr !important; }
+  .tile.s2, .tile.s3, .tile.s6 { grid-column: auto; }
+  .tile .pic, .tile.s2 .pic { width: 56%; right: -8%; top: 140px; }
+  .tile p, .tile.s2 p { max-width: 24ch; }
   .layout { display: block; }
   .side { position: sticky; top: 0; z-index: 10; height: auto; flex-direction: row; align-items: center; gap: 4px; padding: 10px 12px; overflow-x: auto; scrollbar-width: none; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   .side::-webkit-scrollbar { display: none; }
