@@ -1,0 +1,277 @@
+[
+  {
+    "id": "rafale",
+    "name": "Rafale",
+    "accent": "#ff7a45",
+    "short": "Batch installer",
+    "kind": "Batch installer for macOS",
+    "hook": "Drop a folder of installers, type your password once, walk away.",
+    "lead": "Rafale reads every .dmg, .pkg and .zip you give it, tells you what each one would do to your Mac, then installs the whole batch in a row.",
+    "features": [
+      "<b>One password</b> for the whole batch, however many packages are queued",
+      "<b>You see before you install</b>: version, signature, notarization, what is already there",
+      "<b>Unsigned software is never installed silently</b>",
+      "<b>Read the scripts</b> a package would run as root",
+      "<b>Post-install scripts ride along</b>: a .sh or .py next to an installer runs once after them as root, with your arguments, output shown live"
+    ],
+    "version": "v0.3.0 · Swift",
+    "repo": "Rafale",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/Rafale/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/Rafale",
+        "primary": false
+      }
+    ],
+    "icon": "assets/rafale-icon.png",
+    "screenshot": "assets/rafale.png",
+    "alt": "Rafale installing a batch: one item installed, one being written, the others waiting",
+    "flat": false,
+    "group": "Mac apps"
+  },
+  {
+    "id": "fouine",
+    "name": "Fouine",
+    "accent": "#6f8cf2",
+    "short": "File finder",
+    "kind": "Instant file search for macOS",
+    "hook": "Three letters in, every match on every disk.",
+    "lead": "Fouine keeps an index of all your volumes, so a file name search answers while you are still typing: about 96,000 matches out of 6.3 million items in a fifth of a second.",
+    "features": [
+      "<b>Always current</b>: the index follows every change live, and catches up after a relaunch",
+      "<b>Hidden files, system folders and external drives</b> included",
+      "<b>Wildcards and regular expressions</b>, plus filters by kind, date and size",
+      "<b>Every result</b>, not the first few thousand"
+    ],
+    "version": "v0.1.9 · Swift",
+    "repo": "Fouine",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/Fouine/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/Fouine",
+        "primary": false
+      }
+    ],
+    "icon": "assets/fouine-icon.png",
+    "screenshot": "assets/fouine.png",
+    "alt": "Fouine listing every file and folder matching a name, across all volumes",
+    "flat": false,
+    "group": "Mac apps"
+  },
+  {
+    "id": "launchwarden",
+    "name": "LaunchWarden",
+    "accent": "#3ecf6e",
+    "short": "Startup items",
+    "kind": "Startup items and processes for macOS",
+    "hook": "See and control everything that starts with your Mac.",
+    "lead": "Not just what System Settings chooses to show you: launch agents, daemons, login items embedded in apps, and the background task database, in one list.",
+    "features": [
+      "<b>Real state</b>: running, loaded, disabled or orphaned, read live from launchd",
+      "<b>Real target and signature</b> behind each item",
+      "<b>Removal goes to a quarantine</b>, restorable in one click",
+      "<b>Processes view</b> with the launchd job that started each one"
+    ],
+    "version": "v0.5.3 · Swift",
+    "repo": "LaunchWarden",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/LaunchWarden/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Read more",
+        "href": "https://github.com/blckdvc/LaunchWarden",
+        "primary": false
+      }
+    ],
+    "icon": "assets/launchwarden-icon.png",
+    "screenshot": "assets/launchwarden.png",
+    "alt": "LaunchWarden listing processes with their CPU, memory, launchd job and signature",
+    "flat": false,
+    "group": "Mac apps"
+  },
+  {
+    "id": "audiolook",
+    "name": "AudioLook",
+    "accent": "#2b95ff",
+    "short": "Loop player",
+    "kind": "Audio loop player for macOS",
+    "hook": "Hear a loop at your tempo before it reaches your DAW.",
+    "lead": "A floating player that follows your Finder selection. Pick a sample, loop a region, match the tempo, transpose it, then drag the result into your session.",
+    "features": [
+      "<b>High-quality time-stretch and transposition</b>, on the Signalsmith Stretch engine",
+      "<b>A/B loop</b> with a click-free crossfade, snapped to the grid if you like",
+      "<b>MIDI files too</b>, shown as a piano-roll",
+      "<b>Play it from a MIDI keyboard</b>, like a sampler: the playhead follows the note",
+      "<b>Drag to a DAW</b>: the region, rendered as you hear it"
+    ],
+    "version": "1.4.2 · Swift",
+    "repo": "AudioLook",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/AudioLook/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/AudioLook",
+        "primary": false
+      }
+    ],
+    "icon": "assets/audiolook-icon.png",
+    "screenshot": "assets/audiolook.png",
+    "alt": "AudioLook looping one bar of a drum loop from a held MIDI note, the playhead following the note",
+    "flat": false,
+    "group": "Mac apps",
+    "featured": true
+  },
+  {
+    "id": "kdownloader",
+    "name": "KDownloader",
+    "accent": "#39c5d8",
+    "short": "Downloads",
+    "kind": "Download manager for macOS, Windows and Linux",
+    "hook": "Copy a link. That's it.",
+    "lead": "KDownloader watches your clipboard. One small app does what usually takes three: a BitTorrent client, a download manager and a debrid front-end.",
+    "features": [
+      "<b>Torrents</b> at Transmission weight, on the librqbit engine",
+      "<b>Direct downloads</b> through debrid services or straight from free hosts",
+      "<b>Hands-free</b>: links checked, grouped into packages, resumed, archives extracted",
+      "<b>About 10 MB</b>, with Tauri rather than a bundled browser"
+    ],
+    "version": "v0.3.4 · Rust",
+    "repo": "KDownloader",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/KDownloader/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/KDownloader",
+        "primary": false
+      }
+    ],
+    "icon": "assets/kdownloader-icon.png",
+    "screenshot": "assets/kdownloader.png",
+    "alt": "KDownloader's torrent list with the details panel",
+    "flat": false,
+    "group": "Cross-platform"
+  },
+  {
+    "id": "vigie",
+    "name": "Vigie",
+    "accent": "#2fd6a0",
+    "short": "Drive health",
+    "kind": "Drive health monitor for Apple Silicon",
+    "hook": "Know a drive is dying before it takes your data with it.",
+    "lead": "Vigie reads the SMART health data of every drive on your Mac and tells you, in one glance, which ones are fine and which ones need attention.",
+    "features": [
+      "<b>One glance is enough</b>: a verdict and a health percentage per drive, in the window and in the menu bar",
+      "<b>Nothing else to install</b>: no kernel extension, no helper tool, no administrator password",
+      "<b>It tells you what changed</b>: a log of every counter that got worse, even while the app was closed, with a notification or an e-mail when a drive degrades",
+      "<b>RAID volumes too</b>: SoftRAID volumes, their member drives and their I/O errors, without SoftRAID installed",
+      "<b>Drives that stay awake while you work</b>: keeps the drives you choose from spinning down as long as you are at the keyboard",
+      "<b>3 MB</b>, 12 drives and a RAID volume read in 0.2 second, 30 MB of memory in the menu bar"
+    ],
+    "version": "v0.2.0 · Swift",
+    "repo": "Vigie",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/Vigie/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/Vigie",
+        "primary": false
+      }
+    ],
+    "icon": "assets/vigie-icon.png",
+    "screenshot": "assets/vigie.png",
+    "alt": "Vigie showing a hard drive that needs attention, with its indicators and SMART attributes",
+    "flat": false,
+    "group": "Mac apps"
+  },
+  {
+    "id": "naslab",
+    "name": "NASLab",
+    "accent": "#17cdb9",
+    "short": "Nessus plugins",
+    "kind": "Custom Nessus plugins and audit files, without relearning the syntax",
+    "hook": "Answer a few questions, get a finished Nessus plugin or audit file.",
+    "lead": "NASLab generates a complete custom NASL plugin from what you tell it (a page and a text, a version, a command, a registry value…), tells you in plain language what is wrong with it as you type, runs it against a target and installs it into Nessus. It also creates and edits compliance <code>.audit</code> files.",
+    "features": [
+      "<b>Generated, not just scaffolded</b>: 12 kinds of check for web servers, network services, Linux and Windows, with the report texts written for you",
+      "<b>Or described freely</b>: write what you want checked and a Claude model writes the plugin, with your own API key",
+      "<b>Audit files too</b>: create a compliance audit from 9 kinds of check, or import an existing one and navigate it with the outline",
+      "<b>Problems explained, not just flagged</b>: 23 checks that say what is wrong, why Nessus cares and what to write instead",
+      "<b>Help that follows the cursor</b>: 60 functions, tags and fields explained with an example",
+      "<b>Managed scanners too</b>: builds the custom plugin package for Tenable Security Center and sends it through its API; uploads audit files to Security Center or Vulnerability Management",
+      "<b>Deploy to every scanner in one click</b>: the exact commands shown first, one result line per machine"
+    ],
+    "version": "v0.1.0 · Swift",
+    "repo": "NASLab",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/NASLab/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/NASLab",
+        "primary": false
+      }
+    ],
+    "icon": "assets/naslab-icon.png",
+    "screenshot": "assets/naslab.png",
+    "alt": "NASLab showing a plugin with its test result and no problems found",
+    "flat": false,
+    "group": "Mac apps"
+  },
+  {
+    "id": "report-workshop",
+    "name": "Report Workshop",
+    "accent": "#e0a534",
+    "short": "Reports",
+    "kind": "Remediation reports from Tenable data",
+    "hook": "From a vulnerability export to a report a client can act on.",
+    "lead": "A local application that reads a Tenable CSV export, or queries the API, and groups thousands of findings into a short list of concrete remediation actions.",
+    "features": [
+      "<b>PDF and Excel reports</b>, branded per client",
+      "<b>Plugin names become actions</b> through an editable rule set",
+      "<b>End-of-life software</b> listed with the machines that run it",
+      "<b>The data stays on your computer</b>"
+    ],
+    "version": "Python · MIT",
+    "repo": null,
+    "buttons": [
+      {
+        "label": "Get it on GitHub",
+        "href": "https://github.com/blckdvc/Tenable-Report-Workshop",
+        "primary": true
+      }
+    ],
+    "icon": null,
+    "screenshot": "assets/report-workshop.png",
+    "alt": "Report Workshop: an export loaded, with a live preview of the report cover",
+    "flat": true,
+    "group": "Cross-platform"
+  }
+]
