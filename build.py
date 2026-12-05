@@ -37,40 +37,60 @@ def head(title, desc, image, p, url):
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:image" content="{SITE}/{image}">
 <meta property="og:url" content="{url}">
-<meta name="theme-color" content="#fbfbfa">
+<meta name="theme-color" content="#eef0f3">
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="{p}assets/site.css">
 </head>"""
 
-def bar(p, home):
-    cur = ' aria-current="page"' if home else ""
-    return f"""<a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <div class="wrap">
+def side(p, current):
+    def item(a):
+        cur = ' aria-current="page"' if current is a else ""
+        return f'<a class="item" href="{p}{a["id"]}/"{cur}>{icon(a, p, 28)}<span>{a["name"]}</span></a>'
+    groups = []
+    for g in dict.fromkeys(a["group"] for a in APPS):
+        groups.append(f'<h2>{g}</h2>' + "".join(item(a) for a in APPS if a["group"] == g))
+    cur = ' aria-current="page"' if current is None else ""
+    return f"""<nav class="side" aria-label="Apps">
     <a class="logo" href="{p or './'}"><i aria-hidden="true"></i>blckdvc</a>
-    <nav aria-label="Main">
-      <a href="{p or './'}"{cur}>Apps</a>
-      <a class="opt" href="#support">Support</a>
-      <a href="https://github.com/blckdvc">GitHub ↗</a>
-    </nav>
-  </div>
-</header>"""
+    <a class="item" href="{p or './'}"{cur}><span class="home" aria-hidden="true">⌂</span><span>Overview</span></a>
+    {''.join(groups)}
+    <div class="foot"><a href="#support">Support the work</a><a href="https://github.com/blckdvc">GitHub ↗</a></div>
+  </nav>"""
+
+def shell(p, current, body):
+    return f"""<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+  {side(p, current)}
+  <main id="main"><div class="panel">
+    <div class="content">
+{body}
+    </div>
+{footer(p)}
+  </div></main>
+</div>
+<script>
+  // Sur mobile, la bande d'icônes montre l'app ouverte.
+  const here = document.querySelector(".side [aria-current]");
+  if (here && matchMedia("(max-width: 760px)").matches) {{
+    const side = here.parentElement;
+    side.scrollLeft = here.offsetLeft - (side.clientWidth - here.offsetWidth) / 2;
+  }}
+</script>"""
 
 def footer(p):
-    return f"""<footer id="support">
-  <div class="wrap">
-    <div>
-      <h2>Free, and staying that way.</h2>
-      <p>If one of these saves you an afternoon and you feel like it, buy me a few tokens. They go straight back into the next tool.</p>
-      <a class="tokens" href="https://paypal.me/lbenh"><img src="{p}assets/buy-me-tokens.png" alt="Buy me tokens" width="179" height="40"></a>
-    </div>
-    <div>
-      <p><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>
-      <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
-      <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
-    </div>
-  </div>
-</footer>"""
+    return f"""    <footer id="support">
+      <div>
+        <h2>Free, and staying that way.</h2>
+        <p>If one of these saves you an afternoon and you feel like it, buy me a few tokens. They go straight back into the next tool.</p>
+        <a class="tokens" href="https://paypal.me/lbenh"><img src="{p}assets/buy-me-tokens.png" alt="Buy me tokens" width="179" height="40"></a>
+      </div>
+      <div>
+        <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
+        <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+      </div>
+    </footer>"""
+
+FIRST_LAUNCH = '<p class="note"><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>'
 
 VERSION_JS = """<script>
   // Affiche la dernière version publiée ; le texte de la page sert de repli.
@@ -89,33 +109,29 @@ def ver(a):
     return f'<span class="ver"{repo}>{a["version"]}</span>'
 
 def home():
-    cards = "\n".join(f"""    <a class="card" href="{a['id']}/" style="--a:{a['accent']}">
-      <div class="top">{icon(a, '', 48)}<div><h2>{a['name']}</h2><small>{a['short']}</small></div></div>
-      <p>{a['hook']}</p>
-      <div class="thumb"><img{' class="flat"' if a.get('flat') else ''} src="{a['screenshot']}" alt="" loading="lazy" width="1600"></div>
-    </a>""" for a in APPS)
+    f = next((a for a in APPS if a.get("featured")), APPS[0])
+    rows = "\n".join(f'''        <li><a href="{a['id']}/">{icon(a, '', 52)}<span><b>{a['name']}</b><span class="s">{a['short']}</span></span><span class="pill">View</span></a></li>''' for a in APPS if a is not f)
     n = len(APPS)
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
     desc = f"{words} free, open-source tools by blckdvc, each built to do one thing well."
+    body = f"""      <section class="intro">
+        <h1>Small tools, built to do one thing well.</h1>
+        <p>{words} utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
+        <ul class="chips"><li>Free and open-source</li><li>Native, no Electron</li><li>English and French</li><li>They update themselves</li></ul>
+      </section>
+      <div class="overview">
+        <a class="featured" href="{f['id']}/" style="--a:{f['accent']}">
+          <div class="t">{icon(f, '', 48)}<div><span class="label">Featured</span><h2>{f['name']}</h2></div></div>
+          <p>{f['hook']}</p>
+          <img class="s" src="{f['screenshot']}" alt="" width="1600">
+        </a>
+        <ul class="list">
+{rows}
+        </ul>
+      </div>"""
     return f"""{head(TITLE, desc, 'assets/fouine.png', '', SITE + '/')}
-<body class="home">
-{bar('', True)}
-<main id="main">
-  <section class="hero wrap">
-    <h1>Small tools, <span>built to do one thing well.</span></h1>
-    <p>{words} utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
-    <ul class="chips">
-      <li>Free and open-source</li>
-      <li>Native, no Electron</li>
-      <li>English and French</li>
-      <li>They update themselves</li>
-    </ul>
-  </section>
-  <div class="grid wrap">
-{cards}
-  </div>
-</main>
-{footer('')}
+<body>
+{shell('', None, body)}
 <script>
   // Les anciens liens (blckdvc.github.io/#audiolook) mènent à la page de l'app.
   const old = location.hash.slice(1);
@@ -128,29 +144,31 @@ def home():
 def page(a):
     p = "../"
     btns = "".join(f'<a class="btn{" primary" if b["primary"] else ""}" href="{b["href"]}">{b["label"]}</a>' for b in a["buttons"])
-    feats = "\n".join(f"      <li>{re.sub(r'^(<b>.*?</b>)[:,]?\s*', r'\1', f)}</li>" for f in a["features"])
-    others = "".join(f'<a href="../{o["id"]}/">{icon(o, p, 28)}{o["name"]}</a>' for o in APPS if o is not a)
+    feats = "\n".join(f"          <li>{f}</li>" for f in a["features"])
     flat = ' class="flat"' if a.get("flat") else ""
+    note = FIRST_LAUNCH if a.get("repo") and (a["group"] == "Mac apps" or "macOS" in a["kind"]) else ""
+    body = f"""      <header class="apphead">
+        {icon(a, p, 104)}
+        <div>
+          <h1>{a['name']}</h1>
+          <div class="kind">{a['kind']}</div>
+          <div class="btns">{btns}{ver(a)}</div>
+        </div>
+      </header>
+      <div class="cols">
+        <a class="shot" href="{p}{a['screenshot']}"><img{flat} src="{p}{a['screenshot']}" width="1600" alt="{escape(a['alt'])}"></a>
+        <div>
+          <p class="hook">{a['hook']}</p>
+          <p class="lead">{a['lead']}</p>
+          <ul class="features">
+{feats}
+          </ul>
+          {note}
+        </div>
+      </div>"""
     return f"""{head(f"{a['name']} — {strip(a['kind'])} · blckdvc", strip(a['hook']) + ' ' + strip(a['lead']), a['screenshot'], p, f"{SITE}/{a['id']}/")}
 <body style="--a:{a['accent']}">
-{bar(p, False)}
-<main id="main" class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Apps</a> › <b>{a['name']}</b></nav>
-  <section class="apphero">
-    <div>
-      <div class="id">{icon(a, p, 88)}<div><h1>{a['name']}</h1><div class="kind">{a['kind']}</div></div></div>
-      <p class="hook">{a['hook']}</p>
-    </div>
-    <div class="dl"><div class="row">{btns}</div>{ver(a)}</div>
-  </section>
-  <div class="stage"><a href="{p}{a['screenshot']}"><img{flat} src="{p}{a['screenshot']}" width="1600" alt="{escape(a['alt'])}"></a></div>
-  <p class="lead">{a['lead']}</p>
-  <ul class="features">
-{feats}
-  </ul>
-  <section class="others"><h2>More tools</h2><div>{others}</div></section>
-</main>
-{footer(p)}
+{shell(p, a, body)}
 {VERSION_JS}
 </body>
 </html>

@@ -31,7 +31,8 @@
     "icon": "assets/rafale-icon.png",
     "screenshot": "assets/rafale.png",
     "alt": "Rafale installing a batch: one item installed, one being written, the others waiting",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps"
   },
   {
     "id": "fouine",
@@ -64,7 +65,8 @@
     "icon": "assets/fouine-icon.png",
     "screenshot": "assets/fouine.png",
     "alt": "Fouine listing every file and folder matching a name, across all volumes",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps"
   },
   {
     "id": "launchwarden",
@@ -97,7 +99,8 @@
     "icon": "assets/launchwarden-icon.png",
     "screenshot": "assets/launchwarden.png",
     "alt": "LaunchWarden listing processes with their CPU, memory, launchd job and signature",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps"
   },
   {
     "id": "audiolook",
@@ -131,7 +134,9 @@
     "icon": "assets/audiolook-icon.png",
     "screenshot": "assets/audiolook.png",
     "alt": "AudioLook looping one bar of a drum loop from a held MIDI note, the playhead following the note",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps",
+    "featured": true
   },
   {
     "id": "kdownloader",
@@ -164,7 +169,8 @@
     "icon": "assets/kdownloader-icon.png",
     "screenshot": "assets/kdownloader.png",
     "alt": "KDownloader's torrent list with the details panel",
-    "flat": false
+    "flat": false,
+    "group": "Cross-platform"
   },
   {
     "id": "vigie",
@@ -199,7 +205,8 @@
     "icon": "assets/vigie-icon.png",
     "screenshot": "assets/vigie.png",
     "alt": "Vigie showing a hard drive that needs attention, with its indicators and SMART attributes",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps"
   },
   {
     "id": "naslab",
@@ -235,7 +242,8 @@
     "icon": "assets/naslab-icon.png",
     "screenshot": "assets/naslab.png",
     "alt": "NASLab showing a plugin with its test result and no problems found",
-    "flat": false
+    "flat": false,
+    "group": "Mac apps"
   },
   {
     "id": "report-workshop",
@@ -263,6 +271,7 @@
     "icon": null,
     "screenshot": "assets/report-workshop.png",
     "alt": "Report Workshop: an export loaded, with a live preview of the report cover",
-    "flat": true
+    "flat": true,
+    "group": "Cross-platform"
   }
 ]
