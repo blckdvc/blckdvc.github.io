@@ -110,7 +110,11 @@ def ver(a):
 
 def home():
     f = next((a for a in APPS if a.get("featured")), APPS[0])
-    rows = "\n".join(f'''        <li><a href="{a['id']}/">{icon(a, '', 52)}<span><b>{a['name']}</b><span class="s">{a['short']}</span></span><span class="pill">View</span></a></li>''' for a in APPS if a is not f)
+    def row(a):
+        return f'''        <li><a href="{a['id']}/">{icon(a, '', 52)}<span><b>{a['name']}</b><span class="s">{a['short']}</span></span><span class="pill">View</span></a></li>'''
+    rows = "\n".join(
+        f'        <li class="group">{g}</li>\n' + "\n".join(row(a) for a in APPS if a["group"] == g and a is not f)
+        for g in dict.fromkeys(a["group"] for a in APPS))
     n = len(APPS)
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
     desc = f"{words} free, open-source tools by blckdvc, each built to do one thing well."
@@ -146,7 +150,7 @@ def page(a):
     btns = "".join(f'<a class="btn{" primary" if b["primary"] else ""}" href="{b["href"]}">{b["label"]}</a>' for b in a["buttons"])
     feats = "\n".join(f"          <li>{f}</li>" for f in a["features"])
     flat = ' class="flat"' if a.get("flat") else ""
-    note = FIRST_LAUNCH if a.get("repo") and (a["group"] == "Mac apps" or "macOS" in a["kind"]) else ""
+    note = FIRST_LAUNCH if a.get("mac") else ""
     body = f"""      <header class="apphead">
         {icon(a, p, 104)}
         <div>

@@ -32,7 +32,8 @@
     "screenshot": "assets/rafale.png",
     "alt": "Rafale installing a batch: one item installed, one being written, the others waiting",
     "flat": false,
-    "group": "Mac apps"
+    "group": "Mac apps",
+    "mac": true
   },
   {
     "id": "fouine",
@@ -66,7 +67,8 @@
     "screenshot": "assets/fouine.png",
     "alt": "Fouine listing every file and folder matching a name, across all volumes",
     "flat": false,
-    "group": "Mac apps"
+    "group": "Mac apps",
+    "mac": true
   },
   {
     "id": "launchwarden",
@@ -100,7 +102,8 @@
     "screenshot": "assets/launchwarden.png",
     "alt": "LaunchWarden listing processes with their CPU, memory, launchd job and signature",
     "flat": false,
-    "group": "Mac apps"
+    "group": "Mac apps",
+    "mac": true
   },
   {
     "id": "audiolook",
@@ -137,7 +140,8 @@
     "alt": "AudioLook looping one bar of a drum loop from a held MIDI note, the playhead following the note",
     "flat": false,
     "group": "Mac apps",
-    "featured": true
+    "featured": true,
+    "mac": true
   },
   {
     "id": "kdownloader",
@@ -171,7 +175,8 @@
     "screenshot": "assets/kdownloader.png",
     "alt": "KDownloader's torrent list with the details panel",
     "flat": false,
-    "group": "Cross-platform"
+    "group": "Cross-platform",
+    "mac": true
   },
   {
     "id": "vigie",
@@ -207,7 +212,8 @@
     "screenshot": "assets/vigie.png",
     "alt": "Vigie showing a hard drive that needs attention, with its indicators and SMART attributes",
     "flat": false,
-    "group": "Mac apps"
+    "group": "Mac apps",
+    "mac": true
   },
   {
     "id": "naslab",
@@ -244,7 +250,8 @@
     "screenshot": "assets/naslab.png",
     "alt": "NASLab showing a plugin with its test result and no problems found",
     "flat": false,
-    "group": "Mac apps"
+    "group": "Tenable tools",
+    "mac": true
   },
   {
     "id": "report-workshop",
@@ -273,6 +280,7 @@
     "screenshot": "assets/report-workshop.png",
     "alt": "Report Workshop: an export loaded, with a live preview of the report cover",
     "flat": true,
-    "group": "Cross-platform"
+    "group": "Tenable tools",
+    "mac": false
   }
 ]
