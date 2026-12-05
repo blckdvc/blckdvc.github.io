@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDownloader — Download manager for macOS, Windows and Linux · blckdvc</title>
+<meta name="description" content="Copy a link. That&#x27;s it. KDownloader watches your clipboard. One small app does what usually takes three: a BitTorrent client, a download manager and a debrid front-end.">
+<meta property="og:title" content="KDownloader — Download manager for macOS, Windows and Linux · blckdvc">
+<meta property="og:description" content="Copy a link. That&#x27;s it. KDownloader watches your clipboard. One small app does what usually takes three: a BitTorrent client, a download manager and a debrid front-end.">
+<meta property="og:image" content="https://blckdvc.github.io/assets/kdownloader.png">
+<meta property="og:url" content="https://blckdvc.github.io/kdownloader/">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%23fff'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body style="--a:#39c5d8">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../"><i aria-hidden="true"></i>blckdvc</a>
+    <nav aria-label="Main">
+      <a href="../">Apps</a>
+      <a class="opt" href="#support">Support</a>
+      <a href="https://github.com/blckdvc">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Apps</a> › <b>KDownloader</b></nav>
+  <section class="apphero">
+    <div>
+      <div class="id"><img src="../assets/kdownloader-icon.png" alt="" width="88" height="88"><div><h1>KDownloader</h1><div class="kind">Download manager for macOS, Windows and Linux</div></div></div>
+      <p class="hook">Copy a link. That's it.</p>
+    </div>
+    <div class="dl"><div class="row"><a class="btn primary" href="https://github.com/blckdvc/KDownloader/releases/latest">Download</a><a class="btn" href="https://github.com/blckdvc/KDownloader">Source</a></div><span class="ver" data-repo="KDownloader">v0.3.4 · Rust</span></div>
+  </section>
+  <div class="stage"><a href="../assets/kdownloader.png"><img src="../assets/kdownloader.png" width="1600" alt="KDownloader&#x27;s torrent list with the details panel"></a></div>
+  <p class="lead">KDownloader watches your clipboard. One small app does what usually takes three: a BitTorrent client, a download manager and a debrid front-end.</p>
+  <ul class="features">
+      <li><b>Torrents</b>at Transmission weight, on the librqbit engine</li>
+      <li><b>Direct downloads</b>through debrid services or straight from free hosts</li>
+      <li><b>Hands-free</b>links checked, grouped into packages, resumed, archives extracted</li>
+      <li><b>About 10 MB</b>with Tauri rather than a bundled browser</li>
+  </ul>
+  <section class="others"><h2>More tools</h2><div><a href="../rafale/"><img src="../assets/rafale-icon.png" alt="" width="28" height="28">Rafale</a><a href="../fouine/"><img src="../assets/fouine-icon.png" alt="" width="28" height="28">Fouine</a><a href="../launchwarden/"><img src="../assets/launchwarden-icon.png" alt="" width="28" height="28">LaunchWarden</a><a href="../audiolook/"><img src="../assets/audiolook-icon.png" alt="" width="28" height="28">AudioLook</a><a href="../vigie/"><img src="../assets/vigie-icon.png" alt="" width="28" height="28">Vigie</a><a href="../naslab/"><img src="../assets/naslab-icon.png" alt="" width="28" height="28">NASLab</a><a href="../report-workshop/"><div class="glyph" aria-hidden="true">R</div>Report Workshop</a></div></section>
+</main>
+<footer id="support">
+  <div class="wrap">
+    <div>
+      <h2>Free, and staying that way.</h2>
+      <p>If one of these saves you an afternoon and you feel like it, buy me a few tokens. They go straight back into the next tool.</p>
+      <a class="tokens" href="https://paypal.me/lbenh"><img src="../assets/buy-me-tokens.png" alt="Buy me tokens" width="179" height="40"></a>
+    </div>
+    <div>
+      <p><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>
+      <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
+      <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Affiche la dernière version publiée ; le texte de la page sert de repli.
+  document.querySelectorAll("[data-repo]").forEach(async (el) => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
+      if (!r.ok) return;
+      const tag = (await r.json()).tag_name;
+      if (tag) el.textContent = el.textContent.replace(/^\S+/, tag);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>

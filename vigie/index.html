@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vigie — Drive health monitor for Apple Silicon · blckdvc</title>
+<meta name="description" content="Know a drive is dying before it takes your data with it. Vigie reads the SMART health data of every drive on your Mac and tells you, in one glance, which ones are fine and which ones need attention.">
+<meta property="og:title" content="Vigie — Drive health monitor for Apple Silicon · blckdvc">
+<meta property="og:description" content="Know a drive is dying before it takes your data with it. Vigie reads the SMART health data of every drive on your Mac and tells you, in one glance, which ones are fine and which ones need attention.">
+<meta property="og:image" content="https://blckdvc.github.io/assets/vigie.png">
+<meta property="og:url" content="https://blckdvc.github.io/vigie/">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%23fff'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body style="--a:#2fd6a0">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../"><i aria-hidden="true"></i>blckdvc</a>
+    <nav aria-label="Main">
+      <a href="../">Apps</a>
+      <a class="opt" href="#support">Support</a>
+      <a href="https://github.com/blckdvc">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Apps</a> › <b>Vigie</b></nav>
+  <section class="apphero">
+    <div>
+      <div class="id"><img src="../assets/vigie-icon.png" alt="" width="88" height="88"><div><h1>Vigie</h1><div class="kind">Drive health monitor for Apple Silicon</div></div></div>
+      <p class="hook">Know a drive is dying before it takes your data with it.</p>
+    </div>
+    <div class="dl"><div class="row"><a class="btn primary" href="https://github.com/blckdvc/Vigie/releases/latest">Download</a><a class="btn" href="https://github.com/blckdvc/Vigie">Source</a></div><span class="ver" data-repo="Vigie">v0.2.0 · Swift</span></div>
+  </section>
+  <div class="stage"><a href="../assets/vigie.png"><img src="../assets/vigie.png" width="1600" alt="Vigie showing a hard drive that needs attention, with its indicators and SMART attributes"></a></div>
+  <p class="lead">Vigie reads the SMART health data of every drive on your Mac and tells you, in one glance, which ones are fine and which ones need attention.</p>
+  <ul class="features">
+      <li><b>One glance is enough</b>a verdict and a health percentage per drive, in the window and in the menu bar</li>
+      <li><b>Nothing else to install</b>no kernel extension, no helper tool, no administrator password</li>
+      <li><b>It tells you what changed</b>a log of every counter that got worse, even while the app was closed, with a notification or an e-mail when a drive degrades</li>
+      <li><b>RAID volumes too</b>SoftRAID volumes, their member drives and their I/O errors, without SoftRAID installed</li>
+      <li><b>Drives that stay awake while you work</b>keeps the drives you choose from spinning down as long as you are at the keyboard</li>
+      <li><b>3 MB</b>12 drives and a RAID volume read in 0.2 second, 30 MB of memory in the menu bar</li>
+  </ul>
+  <section class="others"><h2>More tools</h2><div><a href="../rafale/"><img src="../assets/rafale-icon.png" alt="" width="28" height="28">Rafale</a><a href="../fouine/"><img src="../assets/fouine-icon.png" alt="" width="28" height="28">Fouine</a><a href="../launchwarden/"><img src="../assets/launchwarden-icon.png" alt="" width="28" height="28">LaunchWarden</a><a href="../audiolook/"><img src="../assets/audiolook-icon.png" alt="" width="28" height="28">AudioLook</a><a href="../kdownloader/"><img src="../assets/kdownloader-icon.png" alt="" width="28" height="28">KDownloader</a><a href="../naslab/"><img src="../assets/naslab-icon.png" alt="" width="28" height="28">NASLab</a><a href="../report-workshop/"><div class="glyph" aria-hidden="true">R</div>Report Workshop</a></div></section>
+</main>
+<footer id="support">
+  <div class="wrap">
+    <div>
+      <h2>Free, and staying that way.</h2>
+      <p>If one of these saves you an afternoon and you feel like it, buy me a few tokens. They go straight back into the next tool.</p>
+      <a class="tokens" href="https://paypal.me/lbenh"><img src="../assets/buy-me-tokens.png" alt="Buy me tokens" width="179" height="40"></a>
+    </div>
+    <div>
+      <p><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>
+      <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
+      <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Affiche la dernière version publiée ; le texte de la page sert de repli.
+  document.querySelectorAll("[data-repo]").forEach(async (el) => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
+      if (!r.ok) return;
+      const tag = (await r.json()).tag_name;
+      if (tag) el.textContent = el.textContent.replace(/^\S+/, tag);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>

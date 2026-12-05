@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafale — Batch installer for macOS · blckdvc</title>
+<meta name="description" content="Drop a folder of installers, type your password once, walk away. Rafale reads every .dmg, .pkg and .zip you give it, tells you what each one would do to your Mac, then installs the whole batch in a row.">
+<meta property="og:title" content="Rafale — Batch installer for macOS · blckdvc">
+<meta property="og:description" content="Drop a folder of installers, type your password once, walk away. Rafale reads every .dmg, .pkg and .zip you give it, tells you what each one would do to your Mac, then installs the whole batch in a row.">
+<meta property="og:image" content="https://blckdvc.github.io/assets/rafale.png">
+<meta property="og:url" content="https://blckdvc.github.io/rafale/">
+<meta name="theme-color" content="#fbfbfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%23fff'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body style="--a:#ff7a45">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="../"><i aria-hidden="true"></i>blckdvc</a>
+    <nav aria-label="Main">
+      <a href="../">Apps</a>
+      <a class="opt" href="#support">Support</a>
+      <a href="https://github.com/blckdvc">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Apps</a> › <b>Rafale</b></nav>
+  <section class="apphero">
+    <div>
+      <div class="id"><img src="../assets/rafale-icon.png" alt="" width="88" height="88"><div><h1>Rafale</h1><div class="kind">Batch installer for macOS</div></div></div>
+      <p class="hook">Drop a folder of installers, type your password once, walk away.</p>
+    </div>
+    <div class="dl"><div class="row"><a class="btn primary" href="https://github.com/blckdvc/Rafale/releases/latest">Download</a><a class="btn" href="https://github.com/blckdvc/Rafale">Source</a></div><span class="ver" data-repo="Rafale">v0.3.0 · Swift</span></div>
+  </section>
+  <div class="stage"><a href="../assets/rafale.png"><img src="../assets/rafale.png" width="1600" alt="Rafale installing a batch: one item installed, one being written, the others waiting"></a></div>
+  <p class="lead">Rafale reads every .dmg, .pkg and .zip you give it, tells you what each one would do to your Mac, then installs the whole batch in a row.</p>
+  <ul class="features">
+      <li><b>One password</b>for the whole batch, however many packages are queued</li>
+      <li><b>You see before you install</b>version, signature, notarization, what is already there</li>
+      <li><b>Unsigned software is never installed silently</b></li>
+      <li><b>Read the scripts</b>a package would run as root</li>
+      <li><b>Post-install scripts ride along</b>a .sh or .py next to an installer runs once after them as root, with your arguments, output shown live</li>
+  </ul>
+  <section class="others"><h2>More tools</h2><div><a href="../fouine/"><img src="../assets/fouine-icon.png" alt="" width="28" height="28">Fouine</a><a href="../launchwarden/"><img src="../assets/launchwarden-icon.png" alt="" width="28" height="28">LaunchWarden</a><a href="../audiolook/"><img src="../assets/audiolook-icon.png" alt="" width="28" height="28">AudioLook</a><a href="../kdownloader/"><img src="../assets/kdownloader-icon.png" alt="" width="28" height="28">KDownloader</a><a href="../vigie/"><img src="../assets/vigie-icon.png" alt="" width="28" height="28">Vigie</a><a href="../naslab/"><img src="../assets/naslab-icon.png" alt="" width="28" height="28">NASLab</a><a href="../report-workshop/"><div class="glyph" aria-hidden="true">R</div>Report Workshop</a></div></section>
+</main>
+<footer id="support">
+  <div class="wrap">
+    <div>
+      <h2>Free, and staying that way.</h2>
+      <p>If one of these saves you an afternoon and you feel like it, buy me a few tokens. They go straight back into the next tool.</p>
+      <a class="tokens" href="https://paypal.me/lbenh"><img src="../assets/buy-me-tokens.png" alt="Buy me tokens" width="179" height="40"></a>
+    </div>
+    <div>
+      <p><b>First launch.</b> The Mac apps are not notarized by Apple. macOS refuses to open them the first time: right-click the app, choose Open, then confirm.</p>
+      <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
+      <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+    </div>
+  </div>
+</footer>
+<script>
+  // Affiche la dernière version publiée ; le texte de la page sert de repli.
+  document.querySelectorAll("[data-repo]").forEach(async (el) => {
+    try {
+      const r = await fetch(`https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
+      if (!r.ok) return;
+      const tag = (await r.json()).tag_name;
+      if (tag) el.textContent = el.textContent.replace(/^\S+/, tag);
+    } catch (_) {}
+  });
+</script>
+</body>
+</html>
