@@ -113,11 +113,12 @@
     "features": [
       "<b>High-quality time-stretch and transposition</b>, on the Signalsmith Stretch engine",
       "<b>A/B loop</b> with a click-free crossfade, snapped to the grid if you like",
+      "<b>Same volume</b> for every file, and a <b>tempo lock</b> to hear each loop at your song's tempo",
       "<b>MIDI files too</b>, shown as a piano-roll",
       "<b>Play it from a MIDI keyboard</b>, like a sampler: the playhead follows the note",
       "<b>Drag to a DAW</b>: the region, rendered as you hear it"
     ],
-    "version": "1.4.2 · Swift",
+    "version": "1.6.1 · Swift",
     "repo": "AudioLook",
     "buttons": [
       {
