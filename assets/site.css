@@ -42,22 +42,20 @@ main { padding: 14px 14px 14px 0; min-width: 0; }
 .intro p { color: var(--ink-2); font-size: 18.5px; margin: 14px 0 0; max-width: 60ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
 .chips li { font-size: 13.5px; padding: 5px 12px; border-radius: 99px; background: var(--soft); color: var(--ink-2); }
-.overview { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; margin-top: 36px; align-items: start; }
-.featured { display: flex; flex-direction: column; border-radius: 20px; padding: 28px 28px 0; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 22%, #fff), color-mix(in srgb, var(--a) 6%, #fff)); transition: transform .2s; }
-.featured:hover { transform: translateY(-2px); }
-.featured .t { display: flex; gap: 12px; align-items: center; }
-.featured .t img { width: 48px; height: 48px; }
-.featured .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: color-mix(in srgb, var(--a) 70%, #000); }
-.featured h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
-.featured p { font-size: 20px; font-weight: 650; letter-spacing: -.015em; line-height: 1.3; margin: 16px 0 22px; max-width: 28ch; }
-.featured img.s { filter: drop-shadow(0 16px 26px rgba(0, 0, 0, .2)); transform: translateY(8px); }
-.list { list-style: none; margin: 0; padding: 0; }
-.list a { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 11px 6px; border-bottom: 1px solid var(--line); border-radius: 12px; transition: background .15s; }
-.list a:hover { background: var(--soft); }
-.list img, .list .glyph { width: 52px; height: 52px; }
-.list b { display: block; font-size: 16px; line-height: 1.3; }
-.list span.s { display: block; color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
-.pill { font-size: 13px; font-weight: 700; color: var(--blue); background: #e8f1fd; padding: 6px 15px; border-radius: 99px; }
+.group { margin-top: 40px; }
+.group h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; margin: 0 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: var(--panel); transition: transform .2s ease, box-shadow .2s ease; }
+.card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -26px var(--shadow); }
+.card .pic { height: 190px; overflow: hidden; padding: 22px 22px 0; background: linear-gradient(160deg, color-mix(in srgb, var(--a) 24%, #fff), color-mix(in srgb, var(--a) 7%, #fff)); }
+.card .pic img { filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .18)); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.card .pic img.flat { border-radius: 10px; }
+.card:hover .pic img { transform: translateY(-4px); }
+.card .t { display: flex; gap: 12px; align-items: center; padding: 18px 20px 0; }
+.card .t img, .card .t .glyph { width: 44px; height: 44px; flex: none; }
+.card h3 { margin: 0; font-size: 17px; letter-spacing: -.01em; line-height: 1.25; }
+.card .t .s { display: block; color: var(--ink-3); font-size: 13.5px; line-height: 1.35; }
+.card p { margin: 10px 20px 20px; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
 
 /* Page d'une app */
 .apphead { display: flex; gap: 24px; align-items: center; }
@@ -96,7 +94,7 @@ footer .tokens img { width: 179px; height: 40px; }
 footer .small { font-size: 12.5px; color: var(--ink-3); }
 
 @media (max-width: 1100px) {
-  .overview, .cols { grid-template-columns: 1fr; }
+  .cols { grid-template-columns: 1fr; }
   .panel { padding: 40px 36px 32px; }
 }
 /* Mobile : la barre latérale devient une bande d'icônes en haut */
@@ -116,6 +114,3 @@ footer .small { font-size: 12.5px; color: var(--ink-3); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* Titres de groupe dans la liste de l'accueil */
-.list li.group { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 600; padding: 18px 6px 4px; }
-.list li.group:first-child { padding-top: 0; }

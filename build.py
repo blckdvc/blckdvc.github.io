@@ -109,11 +109,20 @@ def ver(a):
     return f'<span class="ver"{repo}>{a["version"]}</span>'
 
 def home():
-    f = next((a for a in APPS if a.get("featured")), APPS[0])
-    def row(a):
-        return f'''        <li><a href="{a['id']}/">{icon(a, '', 52)}<span><b>{a['name']}</b><span class="s">{a['short']}</span></span><span class="pill">View</span></a></li>'''
-    rows = "\n".join(
-        f'        <li class="group">{g}</li>\n' + "\n".join(row(a) for a in APPS if a["group"] == g and a is not f)
+    def card(a):
+        flat = ' class="flat"' if a.get("flat") else ""
+        return f'''          <a class="card" href="{a['id']}/" style="--a:{a['accent']}">
+            <div class="pic"><img{flat} src="{a['screenshot']}" alt="" width="1600" loading="lazy"></div>
+            <div class="t">{icon(a, '', 44)}<div><h3>{a['name']}</h3><span class="s">{a['short']}</span></div></div>
+            <p>{a['hook']}</p>
+          </a>'''
+    groups = "\n".join(
+        f'''      <section class="group">
+        <h2>{g}</h2>
+        <div class="cards">
+{chr(10).join(card(a) for a in APPS if a["group"] == g)}
+        </div>
+      </section>'''
         for g in dict.fromkeys(a["group"] for a in APPS))
     n = len(APPS)
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
@@ -123,16 +132,7 @@ def home():
         <p>{words} utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
         <ul class="chips"><li>Free and open-source</li><li>Native, no Electron</li><li>English and French</li><li>They update themselves</li></ul>
       </section>
-      <div class="overview">
-        <a class="featured" href="{f['id']}/" style="--a:{f['accent']}">
-          <div class="t">{icon(f, '', 48)}<div><span class="label">Featured</span><h2>{f['name']}</h2></div></div>
-          <p>{f['hook']}</p>
-          <img class="s" src="{f['screenshot']}" alt="" width="1600">
-        </a>
-        <ul class="list">
-{rows}
-        </ul>
-      </div>"""
+{groups}"""
     return f"""{head(TITLE, desc, 'assets/fouine.png', '', SITE + '/')}
 <body>
 {shell('', None, body)}
