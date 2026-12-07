@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 APPS = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
 SITE = "https://blckdvc.github.io"
-TITLE = "blckdvc — small native tools for the Mac"
+TITLE = "blckdvc — little Mac apps, big shortcuts"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' "
            "font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' "
@@ -148,7 +148,7 @@ def home():
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
     desc = f"{words} free, open-source tools by blckdvc, each built to do one thing well."
     body = f"""      <section class="intro">
-        <h1>Small tools, built to do one thing well.</h1>
+        <h1>Little Mac apps. Big shortcuts.</h1>
         <p>{words} utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
         <ul class="chips"><li>Free and open-source</li><li>Native, no Electron</li><li>English and French</li><li>They update themselves</li></ul>
       </section>
