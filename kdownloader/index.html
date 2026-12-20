@@ -19,7 +19,7 @@
   <nav class="side" aria-label="Apps">
     <a class="logo" href="../"><i aria-hidden="true"></i>blckdvc</a>
     <a class="item" href="../"><span class="home" aria-hidden="true">⌂</span><span>Overview</span></a>
-    <h2>Mac apps</h2><a class="item" href="../rafale/"><img src="../assets/rafale-icon.png" alt="" width="28" height="28"><span>Rafale</span></a><a class="item" href="../fouine/"><img src="../assets/fouine-icon.png" alt="" width="28" height="28"><span>Fouine</span></a><a class="item" href="../launchwarden/"><img src="../assets/launchwarden-icon.png" alt="" width="28" height="28"><span>LaunchWarden</span></a><a class="item" href="../audiolook/"><img src="../assets/audiolook-icon.png" alt="" width="28" height="28"><span>AudioLook</span></a><a class="item" href="../vigie/"><img src="../assets/vigie-icon.png" alt="" width="28" height="28"><span>Vigie</span></a><h2>Cross-platform</h2><a class="item" href="../kdownloader/" aria-current="page"><img src="../assets/kdownloader-icon.png" alt="" width="28" height="28"><span>KDownloader</span></a><h2>Tenable tools</h2><a class="item" href="../naslab/"><img src="../assets/naslab-icon.png" alt="" width="28" height="28"><span>NASLab</span></a><a class="item" href="../report-workshop/"><div class="glyph" aria-hidden="true">R</div><span>Report Workshop</span></a>
+    <h2>Mac apps</h2><a class="item" href="../rafale/"><img src="../assets/rafale-icon.png" alt="" width="28" height="28"><span>Rafale</span></a><a class="item" href="../fouine/"><img src="../assets/fouine-icon.png" alt="" width="28" height="28"><span>Fouine</span></a><a class="item" href="../launchwarden/"><img src="../assets/launchwarden-icon.png" alt="" width="28" height="28"><span>LaunchWarden</span></a><a class="item" href="../audiolook/"><img src="../assets/audiolook-icon.png" alt="" width="28" height="28"><span>AudioLook</span></a><a class="item" href="../vigie/"><img src="../assets/vigie-icon.png" alt="" width="28" height="28"><span>Vigie</span></a><h2>Cross-platform</h2><a class="item" href="../kdownloader/" aria-current="page"><img src="../assets/kdownloader-icon.png" alt="" width="28" height="28"><span>KDownloader</span></a><h2>Tenable tools</h2><a class="item" href="../naslab/"><img src="../assets/naslab-icon.png" alt="" width="28" height="28"><span>NASLab</span></a><a class="item" href="../report-workshop/"><div class="glyph" aria-hidden="true">R</div><span>Report Workshop</span></a><h2>Homebridge plugins</h2><a class="item" href="../diagral-eone/"><img src="../assets/diagral-eone-icon.svg" alt="" width="28" height="28"><span>Diagral e-One</span></a><a class="item" href="../tahoma/"><img src="../assets/tahoma-icon.svg" alt="" width="28" height="28"><span>TaHoma</span></a>
     <div class="foot"><a href="#support">Support the work</a><a href="https://github.com/blckdvc">GitHub ↗</a></div>
   </nav>
   <main id="main"><div class="panel">
@@ -55,7 +55,7 @@
       </div>
       <div>
         <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
-        <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+        <p class="small">NASLab, Report Workshop and the Homebridge plugins are independent projects; Nessus, Tenable, Diagral, Somfy, TaHoma and Cozytouch are trademarks of their owners.<br>© 2026 blckdvc</p>
       </div>
     </footer>
   </div></main>
@@ -70,11 +70,15 @@
 </script>
 <script>
   // Affiche la dernière version publiée ; le texte de la page sert de repli.
-  document.querySelectorAll("[data-repo]").forEach(async (el) => {
+  document.querySelectorAll("[data-repo], [data-npm]").forEach(async (el) => {
     try {
-      const r = await fetch(`https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
+      const npm = el.dataset.npm;
+      const r = await fetch(npm
+        ? `https://registry.npmjs.org/${npm.replace("/", "%2F")}/latest`
+        : `https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
       if (!r.ok) return;
-      const tag = (await r.json()).tag_name;
+      const d = await r.json();
+      const tag = npm ? d.version && "v" + d.version : d.tag_name;
       if (tag) el.textContent = el.textContent.replace(/^\S+/, tag);
     } catch (_) {}
   });

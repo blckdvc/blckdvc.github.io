@@ -281,5 +281,89 @@
     "flat": true,
     "group": "Tenable tools",
     "mac": false
+  },
+  {
+    "id": "diagral-eone",
+    "name": "Diagral e-One",
+    "accent": "#e5485c",
+    "short": "Alarm in HomeKit",
+    "kind": "Homebridge plugin for Diagral e-One alarms",
+    "hook": "Your Diagral alarm, armed from Apple Home and Siri.",
+    "lead": "The plugin exposes a Diagral e-One alarm (box DIAG56AAX) as a HomeKit security system, through the official Diagral cloud API. Arm it from the Home app, a Siri request or an automation.",
+    "features": [
+      "<b>Home, Away, Night and Off</b> mapped to presence, full and partial arming, each one reassignable or disabled",
+      "<b>Your password used once</b>: the first start creates an API key, stored with restricted rights, and the account details can then be removed",
+      "<b>Careful with the PIN</b>: a rejected code stops every call until Homebridge restarts, so the alarm never locks itself",
+      "<b>Talks only to Diagral</b>: no analytics, no tracking"
+    ],
+    "version": "v0.1.6 · TypeScript",
+    "repo": null,
+    "npm": "@blckdvc/homebridge-diagral-eone",
+    "exposes": [
+      "Security system",
+      "Home · Away · Night · Off",
+      "State refreshed every minute"
+    ],
+    "requires": "A Diagral DIAG56AAX box, its serial number and master PIN. Homebridge 1.8 or 2.x, Node.js 22, 24 or 26.",
+    "buttons": [
+      {
+        "label": "View on npm",
+        "href": "https://www.npmjs.com/package/@blckdvc/homebridge-diagral-eone",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/homebridge-diagral-eone",
+        "primary": false
+      }
+    ],
+    "icon": "assets/diagral-eone-icon.svg",
+    "screenshot": null,
+    "alt": "",
+    "flat": false,
+    "group": "Homebridge plugins",
+    "mac": false
+  },
+  {
+    "id": "tahoma",
+    "name": "TaHoma",
+    "accent": "#8a5cf0",
+    "short": "Somfy and Cozytouch",
+    "kind": "Homebridge plugin for TaHoma, Connexoon and Cozytouch",
+    "hook": "Shutters, awnings and heaters in Apple Home, without the warnings.",
+    "lead": "A maintained fork of <a href=\"https://github.com/dubocr/homebridge-tahoma\">homebridge-tahoma</a> by Romain Duboc, ready for Homebridge 2. It brings Somfy TaHoma and Connexoon, Atlantic, Thermor and Sauter Cozytouch, Bouygues Flexom and Rexel Energeasy devices into HomeKit.",
+    "features": [
+      "<b>Clean under Homebridge 2</b>: no more characteristic or accessory-name warnings",
+      "<b>Local API set up from the settings page</b>: gateway discovery and a connection test",
+      "<b>Pending fixes included</b>: capped reconnect delay, open/close only RTS shutters, fallback for unknown devices, Atlantic Pass APC zones",
+      "<b>Drop-in replacement</b>: same <code>Tahoma</code> platform, your configuration stays valid"
+    ],
+    "version": "v2.4.0 · JavaScript",
+    "repo": null,
+    "npm": "@blckdvc/homebridge-tahoma",
+    "exposes": [
+      "Roller shutters · Awnings",
+      "Heaters · Water heaters",
+      "Scenarios as switches"
+    ],
+    "requires": "Uninstall homebridge-tahoma first: both register the same platform. Homebridge 1.8 or 2.x, Node.js 22, 24 or 26.",
+    "buttons": [
+      {
+        "label": "View on npm",
+        "href": "https://www.npmjs.com/package/@blckdvc/homebridge-tahoma",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/homebridge-tahoma",
+        "primary": false
+      }
+    ],
+    "icon": "assets/tahoma-icon.svg",
+    "screenshot": null,
+    "alt": "",
+    "flat": false,
+    "group": "Homebridge plugins",
+    "mac": false
   }
 ]
