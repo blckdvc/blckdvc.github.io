@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 APPS = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))
 SITE = "https://blckdvc.github.io"
-TITLE = "blckdvc — little Mac apps, big shortcuts"
+TITLE = "blckdvc — little apps, big shortcuts"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' "
            "font-family='-apple-system,Helvetica,Arial' font-weight='700' font-size='38' "
@@ -86,7 +86,7 @@ def footer(p):
       </div>
       <div>
         <p><b>Source and issues.</b> Everything lives on <a href="https://github.com/blckdvc">github.com/blckdvc</a>. Bug reports are welcome there.</p>
-        <p class="small">NASLab and Report Workshop are independent projects; Nessus and Tenable are trademarks of their owner.<br>© 2026 blckdvc</p>
+        <p class="small">NASLab, Report Workshop and the Homebridge plugins are independent projects; Nessus, Tenable, Diagral, Somfy, TaHoma and Cozytouch are trademarks of their owners.<br>© 2026 blckdvc</p>
       </div>
     </footer>"""
 
@@ -94,31 +94,44 @@ FIRST_LAUNCH = '<p class="note"><b>First launch.</b> The Mac apps are not notari
 
 VERSION_JS = """<script>
   // Affiche la dernière version publiée ; le texte de la page sert de repli.
-  document.querySelectorAll("[data-repo]").forEach(async (el) => {
+  document.querySelectorAll("[data-repo], [data-npm]").forEach(async (el) => {
     try {
-      const r = await fetch(`https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
+      const npm = el.dataset.npm;
+      const r = await fetch(npm
+        ? `https://registry.npmjs.org/${npm.replace("/", "%2F")}/latest`
+        : `https://api.github.com/repos/blckdvc/${el.dataset.repo}/releases/latest`);
       if (!r.ok) return;
-      const tag = (await r.json()).tag_name;
+      const d = await r.json();
+      const tag = npm ? d.version && "v" + d.version : d.tag_name;
       if (tag) el.textContent = el.textContent.replace(/^\\S+/, tag);
     } catch (_) {}
   });
 </script>"""
 
 def ver(a):
-    repo = f' data-repo="{a["repo"]}"' if a.get("repo") else ""
+    repo = (f' data-npm="{a["npm"]}"' if a.get("npm")
+            else f' data-repo="{a["repo"]}"' if a.get("repo") else "")
     return f'<span class="ver"{repo}>{a["version"]}</span>'
 
 # Mosaïque de l'accueil : grille de 6 colonnes. Chaque groupe porte un titre ;
 # les tailles sont choisies pour que chaque rangée soit pleine.
 SPANS = {1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [3, 3, 2, 2, 2], 6: [2] * 6}
 
+def exposes(a, cls):
+    """Plugins have no window to capture: a card lists what appears in Apple Home."""
+    rows = "".join(f"<li>{x}</li>" for x in a["exposes"])
+    return f'<div class="{cls}" aria-hidden="true"><span>In Apple Home</span><ul>{rows}</ul></div>'
+
 def home():
     def tile(a, span):
-        flat = ' class="flat"' if a.get("flat") else ""
+        if a.get("screenshot"):
+            pic = f'<img class="pic{" flat" if a.get("flat") else ""}" src="{a["screenshot"]}" alt="" width="1600" loading="lazy">'
+        else:
+            pic = exposes(a, "pic card")
         return f'''          <a class="tile s{span}" href="{a['id']}/" style="--a:{a['accent']}">
             <div class="t">{icon(a, '', 44)}<div><h3>{a['name']}</h3><span class="s">{a['short']}</span></div></div>
             <p>{a['hook']}</p>
-            <img class="pic{' flat' if a.get('flat') else ''}" src="{a['screenshot']}" alt="" width="1600" loading="lazy">
+            {pic}
           </a>'''
     names = list(dict.fromkeys(a["group"] for a in APPS))
     blocks = []
@@ -146,10 +159,10 @@ def home():
     groups = "\n".join(blocks)
     n = len(APPS)
     words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
-    desc = f"{words} free, open-source tools by blckdvc, each built to do one thing well."
+    desc = f"{words} free, open-source tools and Homebridge plugins by blckdvc, each built to do one thing well."
     body = f"""      <section class="intro">
-        <h1>Little Mac apps. Big shortcuts.</h1>
-        <p>{words} utilities I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
+        <h1>Little apps. Big shortcuts.</h1>
+        <p>{words} tools I wrote because the one I wanted didn't exist. Each one is free, open-source, and small enough to read in an evening.</p>
         <ul class="chips"><li>Free and open-source</li><li>Native, no Electron</li><li>English and French</li><li>They update themselves</li></ul>
       </section>
 {groups}"""
@@ -171,6 +184,16 @@ def page(a):
     feats = "\n".join(f"          <li>{f}</li>" for f in a["features"])
     flat = ' class="flat"' if a.get("flat") else ""
     note = FIRST_LAUNCH if a.get("mac") else ""
+    if a.get("screenshot"):
+        visual = f'''<a class="shot" href="{p}{a['screenshot']}"><img{flat} src="{p}{a['screenshot']}" width="1600" alt="{escape(a['alt'])}"></a>'''
+    else:
+        visual = f'''<div class="shot install">
+          <h2>Install</h2>
+          <p>In the Homebridge UI, open <b>Plugins</b> and search for <code>{a['npm']}</code>, or run:</p>
+          <pre><code>npm install -g {a['npm']}</code></pre>
+          {exposes(a, "card")}
+          <p class="req">{a['requires']}</p>
+        </div>'''
     body = f"""      <header class="apphead">
         {icon(a, p, 104)}
         <div>
@@ -180,7 +203,7 @@ def page(a):
         </div>
       </header>
       <div class="cols">
-        <a class="shot" href="{p}{a['screenshot']}"><img{flat} src="{p}{a['screenshot']}" width="1600" alt="{escape(a['alt'])}"></a>
+        {visual}
         <div>
           <p class="hook">{a['hook']}</p>
           <p class="lead">{a['lead']}</p>
@@ -190,7 +213,7 @@ def page(a):
           {note}
         </div>
       </div>"""
-    return f"""{head(f"{a['name']} — {strip(a['kind'])} · blckdvc", strip(a['hook']) + ' ' + strip(a['lead']), a['screenshot'], p, f"{SITE}/{a['id']}/")}
+    return f"""{head(f"{a['name']} — {strip(a['kind'])} · blckdvc", strip(a['hook']) + ' ' + strip(a['lead']), a['screenshot'] or a['icon'], p, f"{SITE}/{a['id']}/")}
 <body style="--a:{a['accent']}">
 {shell(p, a, body)}
 {VERSION_JS}
