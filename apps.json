@@ -215,6 +215,42 @@
     "mac": true
   },
   {
+    "id": "vrac",
+    "name": "Vrac",
+    "accent": "#2bc4b6",
+    "short": "Bulk extractor",
+    "kind": "Bulk archive extractor for macOS, powered by Keka",
+    "hook": "Drop a folder, and every archive buried inside it is opened.",
+    "lead": "Vrac walks through the folder and all its subfolders, and has <a href=\"https://www.keka.io\">Keka</a> extract each archive right next to the original. Archives hidden inside other archives are opened too.",
+    "features": [
+      "<b>Nothing gets overwritten</b>: if the name is taken, the result is called \"Name 2\"",
+      "<b>No leftovers</b>: a failed or stopped extraction leaves no half-written files behind",
+      "<b>No duplicates</b>: drop the same folder again, what was already extracted is skipped",
+      "<b>Split archives count once</b>, opened from their first volume",
+      "<b>One password for many</b>: type it once, Vrac tries it on every protected archive"
+    ],
+    "version": "v0.1.0 · Swift",
+    "repo": "Vrac",
+    "buttons": [
+      {
+        "label": "Download",
+        "href": "https://github.com/blckdvc/Vrac/releases/latest",
+        "primary": true
+      },
+      {
+        "label": "Source",
+        "href": "https://github.com/blckdvc/Vrac",
+        "primary": false
+      }
+    ],
+    "icon": "assets/vrac-icon.png",
+    "screenshot": "assets/vrac.png",
+    "alt": "Vrac extracting the archives of a folder: two done, three in progress, the others waiting",
+    "flat": false,
+    "group": "Mac apps",
+    "mac": true
+  },
+  {
     "id": "naslab",
     "name": "NASLab",
     "accent": "#17cdb9",

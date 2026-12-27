@@ -158,7 +158,7 @@ def home():
         blocks.append('      <div class="row">\n' + "\n".join(parts) + '\n      </div>')
     groups = "\n".join(blocks)
     n = len(APPS)
-    words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}.get(n, str(n))
+    words = {7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven"}.get(n, str(n))
     desc = f"{words} free, open-source tools and Homebridge plugins by blckdvc, each built to do one thing well."
     body = f"""      <section class="intro">
         <h1>Little apps. Big shortcuts.</h1>
