@@ -226,10 +226,11 @@
       "<b>Nothing gets overwritten</b>: if the name is taken, the result is called \"Name 2\"",
       "<b>No leftovers</b>: a failed or stopped extraction leaves no half-written files behind",
       "<b>No duplicates</b>: drop the same folder again, what was already extracted is skipped",
+      "<b>Clean up when you decide</b>: move the originals to the Trash all at once, one by one, or automatically",
       "<b>Split archives count once</b>, opened from their first volume",
       "<b>One password for many</b>: type it once, Vrac tries it on every protected archive"
     ],
-    "version": "v0.1.0 · Swift",
+    "version": "v0.2.0 · Swift",
     "repo": "Vrac",
     "buttons": [
       {
@@ -245,7 +246,7 @@
     ],
     "icon": "assets/vrac-icon.png",
     "screenshot": "assets/vrac.png",
-    "alt": "Vrac extracting the archives of a folder: two done, three in progress, the others waiting",
+    "alt": "Vrac after extracting every archive of a folder, with a button to move the originals to the Trash",
     "flat": false,
     "group": "Mac apps",
     "mac": true
